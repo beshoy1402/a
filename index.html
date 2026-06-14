@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Request to Visit The Yard Mall – Beshoy & Tony</title>
+<style>
+  /* ---------------------------------------------------------
+     ROOT VARIABLES — Light & Dark themes
+  --------------------------------------------------------- */
+  :root {
+    --bg-1: #f5f5f7;
+    --bg-2: #e8ecf3;
+    --bg-3: #eef2f1;
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --card-bg: rgba(255, 255, 255, 0.55);
+    --card-border: rgba(255, 255, 255, 0.6);
+    --card-shadow: rgba(0, 0, 0, 0.06);
+    --accent: #0071e3;
+    --accent-2: #34c759;
+    --accent-red: #ff3b30;
+    --divider: rgba(0,0,0,0.08);
+    --blur: blur(20px);
+  }
+
+  [data-theme="dark"] {
+    --bg-1: #000000;
+    --bg-2: #0a0e14;
+    --bg-3: #111418;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --card-bg: rgba(30, 30, 34, 0.55);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: rgba(0, 0, 0, 0.4);
+    --accent: #0a84ff;
+    --accent-2: #30d158;
+    --accent-red: #ff453a;
+    --divider: rgba(255,255,255,0.08);
+    --blur: blur(20px);
+  }
+
+  /* ---------------------------------------------------------
+     RESET & BASE
+  --------------------------------------------------------- */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-1);
+    overflow-x: hidden;
+    transition: background 0.6s ease, color 0.6s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Animated gradient background */
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(125deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-1));
+    background-size: 400% 400%;
+    animation: gradientShift 22s ease infinite;
+    transition: background 0.6s ease;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------------------------------------------------------
+     LAYOUT HELPERS
+  --------------------------------------------------------- */
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  section {
+    padding: 90px 0;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 12px;
+    background: linear-gradient(180deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: clamp(15px, 2vw, 18px);
+    max-width: 560px;
+    margin: 0 auto 50px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* fade-in-on-scroll utility */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(.22,.68,0,1.01), transform 0.9s cubic-bezier(.22,.68,0,1.01);
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---------------------------------------------------------
+     GLASS CARD
+  --------------------------------------------------------- */
+  .glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    box-shadow: 0 8px 32px var(--card-shadow);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.6s ease, border 0.6s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px var(--card-shadow);
+  }
+
+  /* ---------------------------------------------------------
+     THEME TOGGLE
+  --------------------------------------------------------- */
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 22px;
+    box-shadow: 0 4px 16px var(--card-shadow);
+    transition: transform 0.3s ease, background 0.6s ease;
+  }
+  .theme-toggle:hover { transform: scale(1.08) rotate(15deg); }
+  .theme-toggle:active { transform: scale(0.95); }
+
+  /* ---------------------------------------------------------
+     HERO SECTION
+  --------------------------------------------------------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 60px;
+    position: relative;
+  }
+
+  .hero-eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0;
+    animation: fadeSlideIn 0.8s ease forwards;
+    animation-delay: 0.1s;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 8vw, 76px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    margin: 18px 0 16px;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    animation: fadeSlideIn 1s ease forwards;
+    animation-delay: 0.25s;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 2.4vw, 22px);
+    color: var(--text-secondary);
+    max-width: 600px;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeSlideIn 1s ease forwards;
+    animation-delay: 0.45s;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-date {
+    font-size: 15px;
+    color: var(--text-secondary);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeSlideIn 1s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeSlideIn 1s ease forwards;
+    animation-delay: 0.75s;
+  }
+
+  .countdown-box {
+    min-width: 84px;
+    padding: 18px 12px;
+    text-align: center;
+    border-radius: 18px;
+  }
+
+  .countdown-number {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 13px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: bounce 2.4s ease-in-out infinite;
+    opacity: 0;
+    animation: fadeSlideIn 1s ease forwards, bounce 2.4s ease-in-out infinite 1.2s;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+
+  /* ---------------------------------------------------------
+     SAFETY SECTION
+  --------------------------------------------------------- */
+  .safety-card {
+    padding: 40px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .safety-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--divider);
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .safety-item:last-child { border-bottom: none; }
+  .safety-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .check-circle {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .check-circle svg {
+    width: 18px;
+    height: 18px;
+  }
+  .check-circle path {
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    transition: stroke-dashoffset 0.6s ease 0.2s;
+  }
+  .safety-item.visible .check-circle path {
+    stroke-dashoffset: 0;
+  }
+
+  .safety-text {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* ---------------------------------------------------------
+     TIMELINE
+  --------------------------------------------------------- */
+  .timeline {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--divider);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding: 0 0 36px 28px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg-1);
+    box-shadow: 0 0 0 2px var(--accent);
+    transform: scale(0);
+    transition: transform 0.4s ease 0.2s;
+  }
+  .timeline-item.visible .timeline-dot {
+    transform: scale(1);
+  }
+
+  .timeline-card {
+    padding: 18px 22px;
+    border-radius: 18px;
+  }
+
+  .timeline-time {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .timeline-label {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  /* ---------------------------------------------------------
+     EXPENSE DASHBOARD
+  --------------------------------------------------------- */
+  .expense-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    max-width: 900px;
+    margin: 0 auto 36px;
+  }
+
+  .expense-card {
+    padding: 28px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .expense-card.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .expense-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .expense-name {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .expense-amount {
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .expense-currency {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-left: 4px;
+    font-weight: 400;
+  }
+
+  .expense-totals {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .total-card {
+    flex: 1;
+    min-width: 220px;
+    padding: 32px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .total-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .total-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .total-amount {
+    font-size: 38px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------------------------------------------------------
+     APPROVAL STATS (circular progress)
+  --------------------------------------------------------- */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .stat-item {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+
+  .progress-ring {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px;
+    position: relative;
+  }
+
+  .progress-ring svg { transform: rotate(-90deg); }
+
+  .progress-ring circle {
+    fill: none;
+    stroke-width: 10;
+  }
+
+  .progress-ring .ring-bg {
+    stroke: var(--divider);
+  }
+
+  .progress-ring .ring-fill {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 314;
+    stroke-dashoffset: 314;
+    transition: stroke-dashoffset 1.6s cubic-bezier(.22,.68,0,1.01);
+  }
+
+  .progress-ring .ring-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .overall-score {
+    text-align: center;
+    padding: 40px;
+    max-width: 400px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .overall-score.visible { opacity: 1; transform: scale(1); }
+
+  .overall-score .progress-ring {
+    width: 160px;
+    height: 160px;
+  }
+  .overall-score .progress-ring .ring-fill { stroke: var(--accent-2); }
+  .overall-score .progress-ring .ring-value { font-size: 34px; }
+
+  .overall-label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* ---------------------------------------------------------
+     PARENT REVIEW
+  --------------------------------------------------------- */
+  .review-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 44px;
+    text-align: center;
+  }
+
+  .review-question {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+
+  .review-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    padding: 16px 32px;
+    border-radius: 980px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    color: white;
+    letter-spacing: -0.01em;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-approve { background: var(--accent-2); }
+  .btn-reject { background: var(--accent-red); }
+
+  .review-result {
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 600;
+    min-height: 28px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .review-result.show { opacity: 1; transform: translateY(0); }
+
+  .reject-area {
+    margin-top: 20px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .reject-area.show { display: flex; }
+
+  .reject-area textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--divider);
+    background: rgba(255,255,255,0.4);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 15px;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  [data-theme="dark"] .reject-area textarea {
+    background: rgba(255,255,255,0.05);
+  }
+  .reject-area textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .reject-error {
+    color: var(--accent-red);
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 18px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .reject-error.show { opacity: 1; }
+
+  .reject-success {
+    color: var(--accent-2);
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .reject-success.show { opacity: 1; }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    z-index: 999;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to {
+      transform: translateY(110vh) rotate(540deg);
+      opacity: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------
+     SIGNATURES
+  --------------------------------------------------------- */
+  .signature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .signature-card {
+    padding: 28px;
+  }
+
+  .signature-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .signature-canvas-wrap {
+    border: 1.5px dashed var(--divider);
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.4);
+    touch-action: none;
+  }
+  [data-theme="dark"] .signature-canvas-wrap {
+    background: rgba(255,255,255,0.04);
+  }
+
+  .signature-canvas-wrap canvas {
+    width: 100%;
+    height: 160px;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .signature-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .btn-small {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 980px;
+    border: 1px solid var(--divider);
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-small:hover { background: rgba(0,0,0,0.05); }
+  [data-theme="dark"] .btn-small:hover { background: rgba(255,255,255,0.08); }
+  .btn-small:active { transform: scale(0.96); }
+  .btn-small.primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+  }
+  .btn-small.primary:hover { opacity: 0.9; background: var(--accent); }
+
+  .signature-status {
+    text-align: center;
+    font-size: 12px;
+    color: var(--accent-2);
+    margin-top: 8px;
+    min-height: 16px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .signature-status.show { opacity: 1; }
+
+  /* ---------------------------------------------------------
+     FINAL SUMMARY
+  --------------------------------------------------------- */
+  .summary-card {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--divider);
+    gap: 16px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+
+  .summary-label {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .summary-value {
+    font-weight: 700;
+    font-size: 16px;
+    text-align: right;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(52, 199, 89, 0.15);
+    color: var(--accent-2);
+    padding: 5px 14px;
+    border-radius: 980px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  /* ---------------------------------------------------------
+     FOOTER
+  --------------------------------------------------------- */
+  footer {
+    text-align: center;
+    padding: 70px 24px 50px;
+    color: var(--text-secondary);
+  }
+
+  .footer-line {
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .footer-names {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--divider);
+    margin: 24px auto;
+  }
+
+  /* ---------------------------------------------------------
+     RESPONSIVE
+  --------------------------------------------------------- */
+  @media (max-width: 600px) {
+    section { padding: 64px 0; }
+    .countdown-box { min-width: 70px; padding: 14px 8px; }
+    .glass-card:hover { transform: none; }
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Animated background -->
+<div class="bg-gradient"></div>
+
+<!-- Dark / Light toggle -->
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="hero-eyebrow">A Proposal For Approval</div>
+  <h1 class="hero-title">Request to Visit<br>The Yard Mall</h1>
+  <p class="hero-subtitle">A detailed plan, schedule, and expense summary for parental approval.</p>
+  <p class="hero-date" id="currentDate"></p>
+
+  <div class="countdown" id="countdown">
+    <div class="countdown-box glass-card">
+      <div class="countdown-number" id="cd-days">00</div>
+      <div class="countdown-label">Days</div>
+    </div>
+    <div class="countdown-box glass-card">
+      <div class="countdown-number" id="cd-hours">00</div>
+      <div class="countdown-label">Hours</div>
+    </div>
+    <div class="countdown-box glass-card">
+      <div class="countdown-number" id="cd-mins">00</div>
+      <div class="countdown-label">Minutes</div>
+    </div>
+    <div class="countdown-box glass-card">
+      <div class="countdown-number" id="cd-secs">00</div>
+      <div class="countdown-label">Seconds</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to review the plan</span>
+    <span>↓</span>
+  </div>
+</section>
+
+<!-- ===================== SAFETY ===================== -->
+<section id="safety">
+  <div class="container">
+    <h2 class="section-title fade-up">Our Safety Commitment</h2>
+    <p class="section-subtitle fade-up">Every precaution is planned. Your peace of mind comes first.</p>
+
+    <div class="glass-card safety-card">
+      <div class="safety-item">
+        <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <div class="safety-text">Live location sharing enabled the entire time</div>
+      </div>
+      <div class="safety-item">
+        <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <div class="safety-text">Phone calls answered promptly, every time</div>
+      </div>
+      <div class="safety-item">
+        <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <div class="safety-text">Staying together as a group at all times</div>
+      </div>
+      <div class="safety-item">
+        <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <div class="safety-text">Responsible behavior throughout the outing</div>
+      </div>
+      <div class="safety-item">
+        <div class="check-circle"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+        <div class="safety-text">Safe, verified transportation both ways</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TIMELINE ===================== -->
+<section id="timeline">
+  <div class="container">
+    <h2 class="section-title fade-up">The Plan, Step by Step</h2>
+    <p class="section-subtitle fade-up">A clear schedule from start to finish.</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">11:30 AM</div>
+          <div class="timeline-label">Finish Exam</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">12:00 PM</div>
+          <div class="timeline-label">Meet at Ismailia Gate</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">12:15 PM</div>
+          <div class="timeline-label">Uber to The Yard, Rehab</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">12:30 PM</div>
+          <div class="timeline-label">Lunch & Activities</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">Afternoon</div>
+          <div class="timeline-label">Cafe Break</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">Afternoon</div>
+          <div class="timeline-label">PlayStation</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card timeline-card">
+          <div class="timeline-time">Evening</div>
+          <div class="timeline-label">Return Home Safely</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPENSES ===================== -->
+<section id="expenses">
+  <div class="container">
+    <h2 class="section-title fade-up">Expense Dashboard</h2>
+    <p class="section-subtitle fade-up">Transparent budgeting, planned to the pound.</p>
+
+    <div class="expense-grid">
+      <div class="glass-card expense-card" data-amount="500">
+        <div class="expense-icon">🍔</div>
+        <div class="expense-name">Food</div>
+        <div class="expense-amount"><span class="count">0</span><span class="expense-currency">EGP</span></div>
+      </div>
+      <div class="glass-card expense-card" data-amount="600">
+        <div class="expense-icon">🚗</div>
+        <div class="expense-name">Uber</div>
+        <div class="expense-amount"><span class="count">0</span><span class="expense-currency">EGP</span></div>
+      </div>
+      <div class="glass-card expense-card" data-amount="200">
+        <div class="expense-icon">🎮</div>
+        <div class="expense-name">PlayStation</div>
+        <div class="expense-amount"><span class="count">0</span><span class="expense-currency">EGP</span></div>
+      </div>
+      <div class="glass-card expense-card" data-amount="160">
+        <div class="expense-icon">☕</div>
+        <div class="expense-name">Coffee</div>
+        <div class="expense-amount"><span class="count">0</span><span class="expense-currency">EGP</span></div>
+      </div>
+      <div class="glass-card expense-card" data-amount="50">
+        <div class="expense-icon">🛒</div>
+        <div class="expense-name">Supermarket</div>
+        <div class="expense-amount"><span class="count">0</span><span class="expense-currency">EGP</span></div>
+      </div>
+    </div>
+
+    <div class="expense-totals">
+      <div class="glass-card total-card" data-amount="1510">
+        <div class="total-label">Total</div>
+        <div class="total-amount"><span class="count">0</span> EGP</div>
+      </div>
+      <div class="glass-card total-card" data-amount="755">
+        <div class="total-label">Per Person</div>
+        <div class="total-amount"><span class="count">0</span> EGP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPROVAL STATS ===================== -->
+<section id="stats">
+  <div class="container">
+    <h2 class="section-title fade-up">Approval Statistics</h2>
+    <p class="section-subtitle fade-up">A plan we believe earns full confidence.</p>
+
+    <div class="stats-grid">
+      <div class="stat-item" data-value="100">
+        <div class="progress-ring">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="ring-value">0%</div>
+        </div>
+        <div class="stat-label">Preparedness</div>
+      </div>
+      <div class="stat-item" data-value="100">
+        <div class="progress-ring">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="ring-value">0%</div>
+        </div>
+        <div class="stat-label">Safety</div>
+      </div>
+      <div class="stat-item" data-value="100">
+        <div class="progress-ring">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="ring-value">0%</div>
+        </div>
+        <div class="stat-label">Transparency</div>
+      </div>
+      <div class="stat-item" data-value="100">
+        <div class="progress-ring">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="ring-value">0%</div>
+        </div>
+        <div class="stat-label">Responsibility</div>
+      </div>
+    </div>
+
+    <div class="glass-card overall-score" data-value="98">
+      <div class="progress-ring">
+        <svg viewBox="0 0 120 120" width="160" height="160">
+          <circle class="ring-bg" cx="60" cy="60" r="50"/>
+          <circle class="ring-fill" cx="60" cy="60" r="50"/>
+        </svg>
+        <div class="ring-value">0%</div>
+      </div>
+      <div class="overall-label">Overall Approval Score</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARENT REVIEW ===================== -->
+<section id="review">
+  <div class="container">
+    <h2 class="section-title fade-up">Parent Review</h2>
+    <p class="section-subtitle fade-up">Your decision means everything to us.</p>
+
+    <div class="glass-card review-card">
+      <div class="review-question">Do you approve this outing?</div>
+      <div class="review-buttons">
+        <button class="btn btn-approve" id="approveBtn">I Approve</button>
+        <button class="btn btn-reject" id="rejectBtn">I Do Not Approve</button>
+      </div>
+
+      <div class="review-result" id="approveResult">🎉 Thank you for your trust and support.</div>
+
+      <div class="reject-area" id="rejectArea">
+        <textarea id="rejectReason" placeholder="Please share your reasoning (minimum 20 characters)..."></textarea>
+        <div class="reject-error" id="rejectError">Please provide a meaningful explanation.</div>
+        <div class="reject-success" id="rejectSuccess">Thank you — we'll talk about this together.</div>
+        <button class="btn btn-reject" id="submitReason">Submit Response</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIGNATURES ===================== -->
+<section id="signatures">
+  <div class="container">
+    <h2 class="section-title fade-up">Digital Signatures</h2>
+    <p class="section-subtitle fade-up">Sign below to confirm approval.</p>
+
+    <div class="signature-grid">
+      <div class="glass-card signature-card">
+        <div class="signature-title">Dad's Signature</div>
+        <div class="signature-canvas-wrap">
+          <canvas id="sigDad"></canvas>
+        </div>
+        <div class="signature-actions">
+          <button class="btn-small" data-clear="sigDad">Clear Signature</button>
+          <button class="btn-small primary" data-save="sigDad">Save Signature</button>
+        </div>
+        <div class="signature-status" id="statusDad">Saved ✓</div>
+      </div>
+
+      <div class="glass-card signature-card">
+        <div class="signature-title">Uncle's Signature</div>
+        <div class="signature-canvas-wrap">
+          <canvas id="sigUncle"></canvas>
+        </div>
+        <div class="signature-actions">
+          <button class="btn-small" data-clear="sigUncle">Clear Signature</button>
+          <button class="btn-small primary" data-save="sigUncle">Save Signature</button>
+        </div>
+        <div class="signature-status" id="statusUncle">Saved ✓</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL SUMMARY ===================== -->
+<section id="summary">
+  <div class="container">
+    <h2 class="section-title fade-up">Final Summary</h2>
+    <p class="section-subtitle fade-up">Everything you need to know, at a glance.</p>
+
+    <div class="glass-card summary-card fade-up">
+      <div class="summary-row">
+        <div class="summary-label">Estimated Total Cost</div>
+        <div class="summary-value">1,510 EGP</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label">Cost Per Person</div>
+        <div class="summary-value">755 EGP</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label">Location</div>
+        <div class="summary-value">The Yard, Rehab</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label">Participants</div>
+        <div class="summary-value">Beshoy, Tony & Friends</div>
+      </div>
+      <div class="summary-row">
+        <div class="summary-label">Live Location Sharing</div>
+        <div class="summary-value"><span class="badge">Enabled</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <p class="footer-line fade-up">With Respect,</p>
+  <div class="footer-names fade-up">Beshoy & Tony</div>
+  <div class="footer-divider fade-up"></div>
+  <p class="footer-line fade-up" style="font-size: 13px;">Made with care, for approval ✨</p>
+</footer>
+
+<script>
+/* =====================================================================
+   THEME TOGGLE (Dark / Light)
+===================================================================== */
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+// Load saved theme
+const savedTheme = localStorage.getItem('yard-theme');
+if (savedTheme) {
+  body.setAttribute('data-theme', savedTheme);
+  themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+}
+
+themeToggle.addEventListener('click', () => {
+  const current = body.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  body.setAttribute('data-theme', next);
+  themeToggle.textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem('yard-theme', next);
+});
+
+/* =====================================================================
+   CURRENT DATE DISPLAY
+===================================================================== */
+const currentDateEl = document.getElementById('currentDate');
+const now = new Date();
+currentDateEl.textContent = 'Today is ' + now.toLocaleDateString('en-US', {
+  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+});
+
+/* =====================================================================
+   COUNTDOWN TIMER -> June 16, 11:30 AM
+===================================================================== */
+function getTargetDate() {
+  const year = new Date().getFullYear();
+  // Target: June 16, 11:30 AM of the current year
+  let target = new Date(year, 5, 16, 11, 30, 0); // month is 0-indexed (5 = June)
+  // If that date has already passed this year, roll to next year
+  if (target.getTime() < Date.now()) {
+    target = new Date(year + 1, 5, 16, 11, 30, 0);
+  }
+  return target;
+}
+
+const targetDate = getTargetDate();
+
+function updateCountdown() {
+  const diff = targetDate.getTime() - Date.now();
+
+  const els = {
+    days: document.getElementById('cd-days'),
+    hours: document.getElementById('cd-hours'),
+    mins: document.getElementById('cd-mins'),
+    secs: document.getElementById('cd-secs')
+  };
+
+  if (diff <= 0) {
+    els.days.textContent = '00';
+    els.hours.textContent = '00';
+    els.mins.textContent = '00';
+    els.secs.textContent = '00';
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  els.days.textContent = String(days).padStart(2, '0');
+  els.hours.textContent = String(hours).padStart(2, '0');
+  els.mins.textContent = String(mins).padStart(2, '0');
+  els.secs.textContent = String(secs).padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* =====================================================================
+   SCROLL-TRIGGERED ANIMATIONS (Intersection Observer)
+===================================================================== */
+const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+
+// Generic fade-up reveal
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.fade-up, .safety-item, .timeline-item, .expense-card, .total-card, .stat-item, .overall-score')
+  .forEach(el => fadeObserver.observe(el));
+
+/* =====================================================================
+   COUNTING ANIMATION for Expense Dashboard
+===================================================================== */
+function animateCount(el, target, duration = 1200) {
+  const start = 0;
+  const startTime = performance.now();
+
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    // ease-out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(start + (target - start) * eased);
+    el.textContent = value.toLocaleString('en-US');
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const card = entry.target;
+      const amount = parseInt(card.dataset.amount, 10);
+      const countEl = card.querySelector('.count');
+      if (countEl && !card.dataset.counted) {
+        card.dataset.counted = 'true';
+        animateCount(countEl, amount);
+      }
+      card.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.expense-card, .total-card').forEach(el => countObserver.observe(el));
+
+/* =====================================================================
+   CIRCULAR PROGRESS RINGS
+===================================================================== */
+const RADIUS = 50;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS; // ~314.16
+
+document.querySelectorAll('.progress-ring .ring-fill').forEach(circle => {
+  circle.style.strokeDasharray = CIRCUMFERENCE;
+  circle.style.strokeDashoffset = CIRCUMFERENCE;
+});
+
+function animateRing(statItem) {
+  const targetValue = parseInt(statItem.dataset.value, 10);
+  const ring = statItem.querySelector('.ring-fill');
+  const valueLabel = statItem.querySelector('.ring-value');
+  const offset = CIRCUMFERENCE - (targetValue / 100) * CIRCUMFERENCE;
+
+  requestAnimationFrame(() => {
+    ring.style.strokeDashoffset = offset;
+  });
+
+  // Animate the percentage number too
+  const startTime = performance.now();
+  const duration = 1600;
+  function step(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(targetValue * eased);
+    valueLabel.textContent = value + '%';
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const ringObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target.dataset.animated) {
+      entry.target.dataset.animated = 'true';
+      animateRing(entry.target);
+      entry.target.classList.add('visible');
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.stat-item, .overall-score').forEach(el => ringObserver.observe(el));
+
+/* =====================================================================
+   PARENT REVIEW SECTION
+===================================================================== */
+const approveBtn = document.getElementById('approveBtn');
+const rejectBtn = document.getElementById('rejectBtn');
+const approveResult = document.getElementById('approveResult');
+const rejectArea = document.getElementById('rejectArea');
+const rejectReason = document.getElementById('rejectReason');
+const rejectError = document.getElementById('rejectError');
+const rejectSuccess = document.getElementById('rejectSuccess');
+const submitReason = document.getElementById('submitReason');
+const reviewButtons = document.querySelector('.review-buttons');
+
+// List of prohibited / non-meaningful answers (lowercased, normalized)
+const PROHIBITED_ANSWERS = [
+  'no reason', 'because', 'keda', 'howa keda', 'just no', 'no', 'idk',
+  "don't know", 'dont know', 'maybe', 'later', 'mafish', 'la', 'la2'
+];
+
+function normalize(str) {
+  return str.trim().toLowerCase().replace(/[.!?,]/g, '');
+}
+
+approveBtn.addEventListener('click', () => {
+  // Hide reject UI if it was open
+  rejectArea.classList.remove('show');
+  rejectBtn.disabled = false;
+
+  approveResult.classList.add('show');
+  reviewButtons.style.display = 'none';
+  launchConfetti();
+});
+
+rejectBtn.addEventListener('click', () => {
+  approveResult.classList.remove('show');
+  rejectArea.classList.add('show');
+});
+
+submitReason.addEventListener('click', () => {
+  const text = rejectReason.value;
+  const normalized = normalize(text);
+
+  rejectError.classList.remove('show');
+  rejectSuccess.classList.remove('show');
+
+  // Check minimum length
+  if (text.trim().length < 20) {
+    rejectError.textContent = 'Please provide a meaningful explanation (at least 20 characters).';
+    rejectError.classList.add('show');
+    return;
+  }
+
+  // Check against prohibited answers (exact match or contains as whole reason)
+  const isProhibited = PROHIBITED_ANSWERS.some(bad => normalized === bad || normalized.includes(bad) && normalized.length < bad.length + 6);
+
+  if (isProhibited) {
+    rejectError.textContent = 'Please provide a meaningful explanation.';
+    rejectError.classList.add('show');
+    return;
+  }
+
+  rejectSuccess.classList.add('show');
+  submitReason.disabled = true;
+  submitReason.style.opacity = '0.6';
+  rejectReason.disabled = true;
+});
+
+/* Confetti celebration */
+function launchConfetti() {
+  const colors = ['#0071e3', '#34c759', '#ff9500', '#ff3b30', '#5856d6', '#ffcc00'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.classList.add('confetti');
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+    piece.style.opacity = (0.6 + Math.random() * 0.4).toString();
+    const size = 6 + Math.random() * 8;
+    piece.style.width = size + 'px';
+    piece.style.height = size + 'px';
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+/* =====================================================================
+   SIGNATURE PADS (Canvas drawing + LocalStorage)
+===================================================================== */
+function setupSignaturePad(canvasId, statusId, storageKey) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  const statusEl = document.getElementById(statusId);
+  let drawing = false;
+  let last = { x: 0, y: 0 };
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    // Preserve drawing on resize by saving image data first
+    const imgData = canvas.width && canvas.height ? canvas.toDataURL() : null;
+
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+    ctx.scale(ratio, ratio);
+
+    ctx.strokeStyle = getComputedStyle(document.body).getPropertyValue('--text-primary').trim() || '#1d1d1f';
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (imgData) {
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = imgData;
+    }
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches && e.touches[0]) {
+      return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+    }
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function start(e) {
+    e.preventDefault();
+    drawing = true;
+    last = getPos(e);
+  }
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(pos.x, pos.y);
+    ctx.stroke();
+    last = pos;
+    statusEl.classList.remove('show');
+  }
+  function end() { drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  canvas.addEventListener('mouseup', end);
+  canvas.addEventListener('mouseleave', end);
+
+  canvas.addEventListener('touchstart', start, { passive: false });
+  canvas.addEventListener('touchmove', move, { passive: false });
+  canvas.addEventListener('touchend', end);
+
+  // Load saved signature
+  const saved = localStorage.getItem(storageKey);
+  if (saved) {
+    const img = new Image();
+    img.onload = () => {
+      const rect = canvas.getBoundingClientRect();
+      ctx.drawImage(img, 0, 0, rect.width, rect.height);
+    };
+    img.src = saved;
+    statusEl.textContent = 'Loaded saved signature ✓';
+    statusEl.classList.add('show');
+  }
+
+  // Clear button
+  document.querySelector(`[data-clear="${canvasId}"]`).addEventListener('click', () => {
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    localStorage.removeItem(storageKey);
+    statusEl.classList.remove('show');
+  });
+
+  // Save button
+  document.querySelector(`[data-save="${canvasId}"]`).addEventListener('click', () => {
+    const dataURL = canvas.toDataURL('image/png');
+    localStorage.setItem(storageKey, dataURL);
+    statusEl.textContent = 'Saved ✓';
+    statusEl.classList.add('show');
+  });
+}
+
+setupSignaturePad('sigDad', 'statusDad', 'yard-signature-dad');
+setupSignaturePad('sigUncle', 'statusUncle', 'yard-signature-uncle');
+
+</script>
+</body>
+</html>
